@@ -1,0 +1,62 @@
+name: Bouw KineMetric 3D voor Mac en Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-tauri:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            target: x86_64-pc-windows-msvc
+            ext: ".exe"
+          - platform: macos-latest
+            target: aarch64-apple-darwin
+            ext: ""
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node & Rust
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Setup Python 3.11 & bouw Orbbec Sidecar
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compileer camera-brein
+        shell: bash
+        run: |
+          pip install pyinstaller opencv-python numpy websockets
+          pip install pyorbbecsdk || true
+          mkdir -p src-tauri/binaries
+          pyinstaller --onefile --noconsole --name "orbbec-engine-${{ matrix.target }}" --collect-all pyorbbecsdk engine/orbbec_1cam_studio.py
+          cp "dist/orbbec-engine-${{ matrix.target }}${{ matrix.ext }}" src-tauri/binaries/
+
+      - name: Installeer dependencies
+        run: npm install
+
+      - name: Bouw installer & publiceer OTA release
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "KineMetric 3D ${{ github.ref_name }}"
+          releaseBody: "Automatische OTA-update en installatiebestanden voor Windows en macOS."
+          releaseDraft: false
+          prerelease: false
