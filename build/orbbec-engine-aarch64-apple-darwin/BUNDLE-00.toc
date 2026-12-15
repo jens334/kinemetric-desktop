@@ -1,0 +1,3 @@
+([('orbbec-engine-aarch64-apple-darwin',
+   '/Users/jensheerschap/kinemetric-desktop/dist/orbbec-engine-aarch64-apple-darwin',
+   'EXECUTABLE')],)

@@ -1,0 +1,40 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "KineMetric 3D",
+  "version": "3.1.0",
+  "identifier": "nl.kinemetric.studio",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "KineMetric 3D Studio",
+        "width": 800,
+        "height": 600,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "createUpdaterArtifacts": true,
+    "externalBin": [
+      "binaries/orbbec-engine"
+    ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEYzMzZGRDhGQjZDNzY5MkYKUldRdmFjZTJqLzAyODlUZnptODQxeXppc0VaaXd2dEpjamgxb2g4WWlMUzAwTnhlZjhCNElKeHcKcat",
+      "endpoints": [
+        "https://github.com/JOUW_GITHUB_NAAM/kinemetric-desktop/releases/latest/download/latest.json"
+      ],
+      "requireSignedVersion": true
+    }
+  }
+}
