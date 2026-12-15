@@ -37,11 +37,10 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEYzMzZGRDhGQjZDNzY5MkYKUldRdmFjZTJqLzAyODlUZnptODQxeXppc0VaaXd2dEpjamgxb2g4WWlMUzAwTnhlZjhCNElKeHcKcat",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDA3QTU0RjlFM0ZBRjU2QjYKUldTMlZxOC9uaytsQjhLbTNvQ1lrZXF0STFUREl5TzZmOWVmVzM4Rnc4WVUvOGJmMVlOZCswOXQK",
       "endpoints": [
-        "https://github.com/JOUW_GITHUB_NAAM/kinemetric-desktop/releases/latest/download/latest.json"
-      ],
-      "requireSignedVersion": true
+        "https://github.com/jens334/kinemetric-desktop/releases/latest/download/latest.json"
+      ]
     }
   }
 }
